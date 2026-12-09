@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mBot Sim : télécharger</title>
+<meta name="description" content="Simulateur 3D pour mBot et mBot2. Programme en blocs comme dans mBlock, teste sur un terrain virtuel, exporte en .mblock.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f4ef;
+    --surface: #ffffff;
+    --line: #dcdad2;
+    --line-strong: #1d1f24;
+    --text: #1d1f24;
+    --text-2: #5b5e66;
+    --text-3: #8a8c92;
+    --accent: #2f5fd0;
+    --accent-ink: #ffffff;
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: "IBM Plex Sans", -apple-system, "Segoe UI", sans-serif;
+    --r: 6px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.55 var(--sans);
+  }
+  a { color: inherit; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  /* barre du haut */
+  header { border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; gap: 12px; height: 56px; }
+  .mark { display: flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; }
+  .mark svg { display: block; }
+  .ver { font: 12px var(--mono); color: var(--text-3); border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; }
+  header nav { margin-left: auto; display: flex; gap: 24px; font-size: 14px; }
+  header nav a { color: var(--text-2); text-decoration: none; }
+  header nav a:hover { color: var(--text); }
+
+  /* intro */
+  .intro { padding: 64px 0 32px; }
+  .kicker { font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); margin: 0 0 16px; }
+  h1 { font-size: 44px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; margin: 0 0 16px; max-width: 16ch; }
+  .lead { font-size: 18px; color: var(--text-2); max-width: 58ch; margin: 0 0 32px; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px;
+    border-radius: var(--r); border: 1px solid var(--line-strong); text-decoration: none;
+    font-weight: 500; font-size: 15px; transition: background-color .15s ease-out, color .15s ease-out;
+  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn.primary:hover { background: #244fb4; border-color: #244fb4; }
+  .btn.ghost { background: transparent; color: var(--text); }
+  .btn.ghost:hover { background: var(--surface); }
+  .btn small { font: 12px var(--mono); opacity: .75; }
+  .btn:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .hint { font: 13px var(--mono); color: var(--text-3); margin: 12px 0 0; }
+
+  /* capture */
+  .shot { margin: 48px 0 0; border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden; background: var(--surface); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot figcaption { font: 12px var(--mono); color: var(--text-3); padding: 8px 12px; border-top: 1px solid var(--line); }
+
+  /* sections */
+  section { padding: 64px 0 0; }
+  h2 { font-size: 22px; letter-spacing: -0.01em; margin: 0 0 8px; font-weight: 600; }
+  .sub { color: var(--text-2); margin: 0 0 24px; }
+
+  /* tableau des fichiers */
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; font-size: 15px; }
+  th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tr:last-child td { border-bottom: 0; }
+  th { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); background: var(--bg); }
+  td.file a { font-family: var(--mono); font-size: 14px; text-decoration: none; border-bottom: 1px solid var(--line); }
+  td.file a:hover { border-color: var(--text); }
+  td.num { font: 14px var(--mono); color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.yours td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+  .tag { font: 11px var(--mono); color: var(--accent); margin-left: 8px; }
+
+  /* étapes d'installation */
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+  .col { padding: 20px; }
+  .col + .col { border-left: 1px solid var(--line); }
+  .col h3 { font: 500 13px var(--mono); margin: 0 0 12px; color: var(--text); }
+  .col ol { margin: 0; padding-left: 18px; color: var(--text-2); font-size: 15px; }
+  .col li { margin: 0 0 8px; }
+  .col li:last-child { margin: 0; }
+  kbd, code { font: 13px var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; color: var(--text); }
+  .note { font-size: 14px; color: var(--text-2); margin: 16px 0 0; max-width: 70ch; }
+
+  /* la ligne de suivi, motif du site */
+  .track { display: block; width: 100%; height: 24px; margin: 64px 0 0; color: var(--line-strong); }
+
+  footer { padding: 24px 0 48px; font: 13px var(--mono); color: var(--text-3); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+  @media (max-width: 760px) {
+    h1 { font-size: 34px; }
+    .intro { padding-top: 40px; }
+    header nav { display: none; }
+    .cols { grid-template-columns: 1fr; }
+    .col + .col { border-left: 0; border-top: 1px solid var(--line); }
+    th:nth-child(3), td:nth-child(3) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="mark" href="#">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+        <rect x="2" y="5" width="18" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="8" cy="10.5" r="1.6" fill="currentColor"/><circle cx="14" cy="10.5" r="1.6" fill="currentColor"/>
+        <circle cx="6" cy="18.5" r="2" fill="currentColor"/><circle cx="16" cy="18.5" r="2" fill="currentColor"/>
+      </svg>
+      mBot Sim
+    </a>
+    <span class="ver">v0.1.0</span>
+    <nav>
+      <a href="#fichiers">Fichiers</a>
+      <a href="#installer">Installer</a>
+      <a href="app/index.html">Ouvrir dans le navigateur</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <p class="kicker">Simulateur mBot · mBot2</p>
+    <h1>Teste ton programme avant de toucher au robot.</h1>
+    <p class="lead">Programme en blocs comme dans mBlock, regarde le robot rouler sur un terrain en 3D, puis enregistre en <code>.mblock</code> pour le téléverser sur le vrai mBot2.</p>
+
+    <div class="actions">
+      <a class="btn primary" id="main-dl" href="#fichiers">Télécharger <small id="main-dl-os">choisir ton système</small></a>
+      <a class="btn ghost" href="app/index.html">Utiliser dans le navigateur</a>
+    </div>
+    <p class="hint">Gratuit · rien à créer · fonctionne sans internet une fois installé</p>
+
+    <figure class="shot">
+      <img src="capture.jpg" width="1418" height="840" alt="mBot Sim : les blocs du Grand parcours à gauche, le mBot2 sur le terrain 3D à droite, les valeurs des capteurs en bas.">
+      <figcaption>Exemple « Grand parcours » : blocs, terrain 3D et capteurs en direct.</figcaption>
+    </figure>
+  </div>
+
+  <section id="fichiers">
+    <h2>Fichiers</h2>
+    <p class="sub">Prends celui qui correspond à ton ordinateur.</p>
+    <table>
+      <thead><tr><th>Système</th><th>Fichier</th><th>Processeur</th><th>Taille</th></tr></thead>
+      <tbody>
+        <tr data-os="mac-arm">
+          <td>macOS</td>
+          <td class="file"><a href="https://github.com/c-zzer/mbot-sim/releases/latest/download/mBot-Sim-0.1.0-mac-arm64.dmg" download>mBot-Sim-0.1.0-mac-arm64.dmg</a></td>
+          <td>Apple M1, M2, M3, M4</td>
+          <td class="num">124 Mo</td>
+        </tr>
+        <tr data-os="mac-intel">
+          <td>macOS</td>
+          <td class="file"><a href="https://github.com/c-zzer/mbot-sim/releases/latest/download/mBot-Sim-0.1.0-mac-x64.dmg" download>mBot-Sim-0.1.0-mac-x64.dmg</a></td>
+          <td>Intel</td>
+          <td class="num">128 Mo</td>
+        </tr>
+        <tr data-os="win">
+          <td>Windows 10 / 11</td>
+          <td class="file"><a href="https://github.com/c-zzer/mbot-sim/releases/latest/download/mBot-Sim-0.1.0-windows-setup.exe" download>mBot-Sim-0.1.0-windows-setup.exe</a></td>
+          <td>64 bits</td>
+          <td class="num">121 Mo</td>
+        </tr>
+        <tr data-os="web">
+          <td>Navigateur</td>
+          <td class="file"><a href="app/index.html">Ouvrir mBot Sim</a></td>
+          <td>Chrome, Edge, Firefox, Safari</td>
+          <td class="num">—</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="installer">
+    <h2>Installer</h2>
+    <p class="sub">L'appli n'est pas encore signée : ton système va te prévenir la première fois. C'est normal.</p>
+    <div class="cols">
+      <div class="col">
+        <h3>macOS</h3>
+        <ol>
+          <li>Ouvre le fichier <code>.dmg</code>.</li>
+          <li>Glisse <b>mBot Sim</b> dans <b>Applications</b>.</li>
+          <li>Première fois : clic droit sur l'appli, puis <b>Ouvrir</b>.</li>
+          <li>Si c'est bloqué : <b>Réglages Système › Confidentialité et sécurité › Ouvrir quand même</b>.</li>
+        </ol>
+      </div>
+      <div class="col">
+        <h3>Windows</h3>
+        <ol>
+          <li>Lance <code>windows-setup.exe</code>.</li>
+          <li>Si l'écran bleu SmartScreen apparaît : <b>Informations complémentaires</b>, puis <b>Exécuter quand même</b>.</li>
+          <li>Choisis le dossier et termine l'installation.</li>
+          <li>mBot Sim est dans le menu Démarrer.</li>
+        </ol>
+      </div>
+      <div class="col">
+        <h3>Navigateur</h3>
+        <ol>
+          <li>Clique sur <a href="app/index.html">Ouvrir mBot Sim</a>.</li>
+          <li>Rien à installer, ton travail reste dans le navigateur.</li>
+          <li>Enregistre avec <b>Fichier › Enregistrer</b> pour récupérer le <code>.mblock</code>.</li>
+        </ol>
+      </div>
+    </div>
+    <p class="note">Pour passer sur le vrai robot : ouvre le <code>.mblock</code> dans mBlock 5, branche le mBot2, passe en mode <b>Téléverser</b> et clique sur <b>Téléverser</b>. Le programme démarre quand le CyberPi s'allume.</p>
+  </section>
+
+  <svg class="track" viewBox="0 0 960 24" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 12 H300 q12 0 12 -8 h0 q0 -4 8 -4 H520" fill="none" stroke="currentColor" stroke-width="3"/>
+    <path d="M540 0 H600 M620 0 H680 M700 0 H760" fill="none" stroke="currentColor" stroke-width="3"/>
+    <path d="M780 0 q12 0 12 12 H960" fill="none" stroke="currentColor" stroke-width="3"/>
+  </svg>
+  <footer>
+    <span>mBot Sim 0.1.0 · fichiers compatibles mBlock 5</span>
+    <span>Projet indépendant, non affilié à Makeblock.</span>
+  </footer>
+</main>
+
+<script>
+  // Met en avant le bon fichier selon l'ordinateur du visiteur
+  (async () => {
+    const ua = navigator.userAgent
+    let os = /Windows/i.test(ua) ? 'win' : /Mac/i.test(ua) ? 'mac' : null
+    if (os === 'mac') {
+      os = 'mac-arm'
+      try {
+        const h = await navigator.userAgentData?.getHighEntropyValues?.(['architecture'])
+        if (h && h.architecture === 'x86') os = 'mac-intel'
+      } catch {}
+      // Safari ne dit pas le processeur : on vérifie la carte graphique Apple
+      if (!navigator.userAgentData) {
+        try {
+          const gl = document.createElement('canvas').getContext('webgl')
+          const r = gl && gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER)
+          if (r && /intel/i.test(r)) os = 'mac-intel'
+        } catch {}
+      }
+    }
+    if (!os) return
+    const row = document.querySelector(`tr[data-os="${os}"]`)
+    if (!row) return
+    row.classList.add('yours')
+    row.cells[0].insertAdjacentHTML('beforeend', '<span class="tag">ton ordi</span>')
+    const a = row.querySelector('a')
+    const btn = document.getElementById('main-dl')
+    btn.href = a.getAttribute('href'); btn.setAttribute('download', '')
+    document.getElementById('main-dl-os').textContent = os === 'win' ? 'Windows' : os === 'mac-intel' ? 'macOS Intel' : 'macOS Apple'
+  })()
+</script>
+</body>
+</html>
