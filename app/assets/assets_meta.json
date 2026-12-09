@@ -1,0 +1,138 @@
+{
+ "mbot1": {
+  "wheel_radius": 0.032,
+  "wheel_width": 0.022,
+  "track": 0.118,
+  "mass_kg": 0.65,
+  "length": 0.175,
+  "width": 0.14,
+  "height": 0.095,
+  "line_sensors": [
+   [
+    -0.0085,
+    0.122
+   ],
+   [
+    0.0085,
+    0.122
+   ]
+  ],
+  "ultrasonic": [
+   0,
+   0.14550000000000002,
+   0.066
+  ],
+  "caster": [
+   0,
+   0.098
+  ]
+ },
+ "mbot2": {
+  "wheel_radius": 0.032,
+  "wheel_width": 0.016,
+  "track": 0.114,
+  "mass_kg": 0.82,
+  "length": 0.175,
+  "width": 0.13,
+  "height": 0.093,
+  "quad_sensors": {
+   "L2": [
+    -0.0195,
+    0.114
+   ],
+   "L1": [
+    -0.0065,
+    0.114
+   ],
+   "R1": [
+    0.0065,
+    0.114
+   ],
+   "R2": [
+    0.0195,
+    0.114
+   ]
+  },
+  "ultrasonic": [
+   0,
+   0.1295,
+   0.066
+  ],
+  "caster": [
+   0,
+   0.09
+  ],
+  "screen_size_m": 0.0262
+ },
+ "tiles": {
+  "size_m": 0.3,
+  "thickness_m": 0.004,
+  "line_width_m": 0.02,
+  "names": [
+   "tile_blank",
+   "tile_straight",
+   "tile_curve90",
+   "tile_cross",
+   "tile_tjunction",
+   "tile_dashed",
+   "tile_red",
+   "tile_green",
+   "tile_blue",
+   "tile_yellow",
+   "ramp",
+   "wall",
+   "cone"
+  ]
+ },
+ "accessories": {
+  "arm": {
+   "length_m": 0.1,
+   "pivot_offset": [
+    0.022,
+    -0.006,
+    0.002
+   ],
+   "mounts": {
+    "mbot1": {
+     "R": [
+      0.0478,
+      0.088,
+      0.046
+     ],
+     "L": [
+      -0.0478,
+      0.088,
+      0.046
+     ]
+    },
+    "mbot2": {
+     "R": [
+      0.046,
+      0.075,
+      0.05
+     ],
+     "L": [
+      -0.046,
+      0.075,
+      0.05
+     ]
+    }
+   }
+  },
+  "switch_button": {
+   "button_center": [
+    -0.029,
+    0,
+    0.095
+   ],
+   "press_depth": 0.006
+  },
+  "switch_lever": {
+   "pivot": [
+    -0.02,
+    0,
+    0.05
+   ]
+  }
+ }
+}

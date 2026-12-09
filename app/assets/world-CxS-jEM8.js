@@ -1,0 +1,1 @@
+export{t as OBJECT_TYPES,n as REAL_OFF,r as REAL_PRESET,i as Sim,a as T,o as TILE_COLORS,s as TILE_TYPES,c as defaultTerrain}from"./world-BahJf5CO.js";
