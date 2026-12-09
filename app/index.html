@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; media-src 'self' data: blob: mediastream:">
+  <title>mBot Sim</title>
+  <script type="module" crossorigin src="./assets/index-Dhk-rIZe.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/world-BahJf5CO.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-eWthd4i5.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="7" width="18" height="11" rx="3" fill="#fff"/><circle cx="8.5" cy="12.5" r="2" fill="#2f63d6"/><circle cx="15.5" cy="12.5" r="2" fill="#2f63d6"/><rect x="11" y="3" width="2" height="4" fill="#fff"/></svg><span>mBot Sim</span></div>
+    <nav class="menus">
+      <div class="menu" data-menu="file">Fichier
+        <div class="dropdown">
+          <button data-action="new">Nouveau projet</button>
+          <button data-action="open">Ouvrir un fichier .mblock…</button>
+          <button data-action="save">Enregistrer sur l'ordinateur</button>
+          <hr><button data-action="example-grand">Exemple : Grand parcours (mBot2)</button>
+          <button data-action="example-3e">Exemple : Parcours 3e (mBot2)</button>
+          <button data-action="example-universal">Programme universel : suit n'importe quel parcours (mBot2)</button>
+          <hr><button data-action="export-terrain">Exporter le terrain…</button>
+          <button data-action="import-terrain">Importer un terrain…</button>
+        </div>
+      </div>
+      <div class="menu" data-menu="edit">Édition
+        <div class="dropdown">
+          <button data-action="undo">Annuler</button>
+          <button data-action="redo">Rétablir</button>
+          <hr><button data-action="cleanup">Ranger les blocs</button>
+          <button data-action="turbo">Mode turbo</button>
+        </div>
+      </div>
+    </nav>
+    <input id="project-name" value="Projet sans titre" spellcheck="false">
+    <div class="spacer"></div>
+    <div class="device-switch" role="tablist">
+      <button data-device="mbot1" class="active">mBot</button>
+      <button data-device="mbot2">mBot2</button>
+    </div>
+    <div class="run-controls">
+      <button id="btn-flag" title="Démarrer"><svg viewBox="0 0 24 24"><path d="M5 3v18M5 4h11l-2 4 2 4H5" stroke="#fff" stroke-width="2" fill="#4cbf56"/></svg></button>
+      <button id="btn-stop" title="Arrêter"><svg viewBox="0 0 24 24"><polygon points="8,3 16,3 21,8 21,16 16,21 8,21 3,16 3,8" fill="#ec5959"/></svg></button>
+    </div>
+  </header>
+
+  <main id="layout">
+    <aside id="devices">
+      <div class="panel-tabs"><span class="active">Appareils</span></div>
+      <div id="device-card" class="device-card">
+        <div class="device-thumb" id="device-thumb"></div>
+        <div class="device-name" id="device-name">mBot</div>
+        <div class="device-state"><span class="dot"></span>Simulé</div>
+      </div>
+      <div class="side-section">
+        <h4>Accessoires</h4>
+        <label class="check"><input type="checkbox" id="arm-left"> Bras robot gauche</label>
+        <label class="check"><input type="checkbox" id="arm-right"> Bras robot droit</label>
+      </div>
+      <div class="side-section">
+        <h4>Environnement</h4>
+        <label class="range">Lumière ambiante <input type="range" id="env-light" min="0" max="100" value="60"></label>
+        <label class="range">Bruit ambiant <input type="range" id="env-sound" min="0" max="100" value="10"></label>
+        <label class="check"><input type="checkbox" id="env-mic"> Utiliser le vrai micro</label>
+        <label class="check" title="Capteur bruité, ligne usée, moteurs et roues pas identiques, piles pas pleines, sol glissant. La lumière ambiante change aussi ce que voit le capteur."><input type="checkbox" id="env-real"> Défauts réalistes</label>
+        <label class="check" title="Affiche le dirigeable imprimé en 3D posé sur le mBot2"><input type="checkbox" id="show-zep" checked> Dirigeable</label>
+      </div>
+      <div class="side-section">
+        <h4>Commandes du robot</h4>
+        <div class="pad" id="hw-buttons"></div>
+      </div>
+    </aside>
+
+    <section id="editor">
+      <div id="blockly"></div>
+    </section>
+
+    <section id="sim">
+      <div id="viewport">
+        <div class="sim-toolbar">
+          <button data-cam="orbit" class="active" title="Caméra libre">Libre</button>
+          <button data-cam="follow" title="Caméra qui suit">Suivre</button>
+          <button data-cam="fps" title="Caméra embarquée">Embarquée</button>
+          <button data-cam="top" title="Vue de dessus">Dessus</button>
+          <span class="sep"></span>
+          <button id="btn-edit-terrain" title="Éditer le terrain">Terrain</button>
+          <button id="btn-reset-robot" title="Replacer le robot">Replacer</button>
+          <button id="btn-maximize" title="Agrandir la vue 3D (Échap pour revenir)">⤢ Agrandir</button>
+        </div>
+        <div id="terrain-palette" class="hidden"></div>
+        <div id="fps-meter"></div>
+      </div>
+      <div id="bottom">
+        <div class="panel-tabs" id="bottom-tabs">
+          <span data-tab="sensors" class="active">Capteurs</span>
+          <span data-tab="serial">Moniteur série</span>
+          <span data-tab="vars">Variables</span>
+        </div>
+        <div class="tab-body" id="tab-sensors"></div>
+        <div class="tab-body hidden" id="tab-serial"><pre id="serial-out"></pre><button id="serial-clear">Effacer</button></div>
+        <div class="tab-body hidden" id="tab-vars"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="hidden"><div class="modal-box"><p id="modal-text"></p><input id="modal-input"><div class="modal-actions"><button id="modal-cancel">Annuler</button><button id="modal-ok" class="primary">OK</button></div></div></div>
+  <div id="toast"></div>
+</body>
+</html>
