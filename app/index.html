@@ -5,9 +5,9 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; media-src 'self' data: blob: mediastream:">
   <title>mBot Sim</title>
   <link rel="icon" type="image/png" href="./favicon.png">
-  <script type="module" crossorigin src="./assets/index-Dd5KULaQ.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/world-BahJf5CO.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-DKspqT0u.css">
+  <script type="module" crossorigin src="./assets/index-C7Y52VBj.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/world-DNgAC3YK.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-K-6IhuE2.css">
 </head>
 <body>
   <header id="topbar">
@@ -55,30 +55,32 @@
         <div class="device-state"><span class="dot"></span>Simulé</div>
       </div>
       <div class="side-section">
-        <h4>Accessoires <em id="arms-count">aucun</em></h4>
-        <div class="arms" id="arms">
-          <button class="arm-hit" data-arm="left" aria-pressed="false" title="Bras robot gauche">
-            <span>Bras gauche</span>
-          </button>
-          <svg class="arms-bot" viewBox="0 0 120 92" aria-hidden="true">
-            <rect class="arm l" x="4" y="30" width="22" height="8" rx="2"/>
-            <rect class="arm l" x="4" y="30" width="8" height="30" rx="2"/>
-            <rect class="arm r" x="94" y="30" width="22" height="8" rx="2"/>
-            <rect class="arm r" x="108" y="30" width="8" height="30" rx="2"/>
-            <rect class="wheel" x="28" y="20" width="10" height="22" rx="3"/>
-            <rect class="wheel" x="82" y="20" width="10" height="22" rx="3"/>
-            <rect class="body" x="36" y="10" width="48" height="66" rx="8"/>
-            <rect class="pi" x="46" y="22" width="28" height="22" rx="3"/>
-            <rect class="pi-screen" x="51" y="26" width="18" height="12" rx="1.5"/>
-            <circle class="probe" cx="50" cy="70" r="2.4"/><circle class="probe" cx="57" cy="70" r="2.4"/>
-            <circle class="probe" cx="63" cy="70" r="2.4"/><circle class="probe" cx="70" cy="70" r="2.4"/>
+        <h4>Accessoires <em id="arms-count">—</em></h4>
+        <div class="rig" id="arms">
+          <svg class="rig-bot" viewBox="0 0 140 104" aria-hidden="true">
+            <g class="arm l"><rect x="10" y="28" width="30" height="6" rx="2"/><rect x="10" y="28" width="6" height="22" rx="2"/></g>
+            <g class="arm r"><rect x="100" y="28" width="30" height="6" rx="2"/><rect x="124" y="28" width="6" height="22" rx="2"/></g>
+            <rect class="wheel" x="38" y="52" width="8" height="22" rx="2.5"/>
+            <rect class="wheel" x="94" y="52" width="8" height="22" rx="2.5"/>
+            <rect class="body" x="46" y="16" width="48" height="70" rx="8"/>
+            <circle class="probe" cx="60" cy="24" r="2.2"/><circle class="probe" cx="66.5" cy="24" r="2.2"/>
+            <circle class="probe" cx="73.5" cy="24" r="2.2"/><circle class="probe" cx="80" cy="24" r="2.2"/>
+            <rect class="pi" x="56" y="40" width="28" height="22" rx="3"/>
+            <rect class="pi-screen" x="61" y="44" width="18" height="12" rx="1.5"/>
+            <g class="us fixed"><rect x="56" y="5" width="28" height="9" rx="2"/><text x="70" y="12.2">1</text></g>
+            <g class="us slot" data-slot="left"><rect x="25" y="56" width="10" height="16" rx="2"/><text x="30" y="67">+</text></g>
+            <g class="us slot" data-slot="right"><rect x="105" y="56" width="10" height="16" rx="2"/><text x="110" y="67">+</text></g>
+            <g class="us slot" data-slot="back"><rect x="56" y="89" width="28" height="9" rx="2"/><text x="70" y="96.2">+</text></g>
           </svg>
-          <button class="arm-hit" data-arm="right" aria-pressed="false" title="Bras robot droit">
-            <span>Bras droit</span>
-          </button>
+          <button class="hit" data-slot="left" style="left:15%;top:52%;width:12%;height:22%" title="Capteur ultrason à gauche"></button>
+          <button class="hit" data-slot="right" style="left:73%;top:52%;width:12%;height:22%" title="Capteur ultrason à droite"></button>
+          <button class="hit" data-slot="back" style="left:38%;top:84%;width:24%;height:14%" title="Capteur ultrason à l'arrière"></button>
+          <button class="hit" data-arm="left" style="left:5%;top:25%;width:24%;height:25%" title="Bras robot gauche"></button>
+          <button class="hit" data-arm="right" style="left:71%;top:25%;width:24%;height:25%" title="Bras robot droit"></button>
           <input type="checkbox" id="arm-left" hidden>
           <input type="checkbox" id="arm-right" hidden>
         </div>
+        <p class="rig-hint" id="rig-hint">Clique sur un <b>+</b> pour brancher un capteur ultrason, sur un côté haut pour un bras.</p>
       </div>
       <div class="side-section">
         <h4>Environnement</h4>
@@ -88,6 +90,7 @@
           <input type="range" id="env-sound" min="0" max="100" value="10"></label>
         <label class="switch"><span><b>Vrai micro</b><small>Le son de ton Mac</small></span><input type="checkbox" id="env-mic"><i></i></label>
         <label class="switch"><span><b>Défauts réalistes</b><small>Comme un vrai robot</small></span><input type="checkbox" id="env-real"><i></i></label>
+        <div class="real-parts" id="real-parts"></div>
         <label class="switch"><span><b>Dirigeable</b><small>La coque imprimée en 3D</small></span><input type="checkbox" id="show-zep" checked><i></i></label>
       </div>
       <div class="side-section">
