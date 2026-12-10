@@ -1,0 +1,1 @@
+export{t as OBJECT_TYPES,n as REAL_OFF,r as REAL_PARTS,i as REAL_PRESET,a as Sim,o as T,s as TILE_COLORS,c as TILE_TYPES,l as defaultTerrain,u as realOn}from"./world-DNgAC3YK.js";
