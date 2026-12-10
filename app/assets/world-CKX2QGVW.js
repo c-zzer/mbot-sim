@@ -1,0 +1,1 @@
+export{t as GAP,n as OBJECT_TYPES,r as REAL_OFF,i as REAL_PARTS,a as REAL_PRESET,o as Sim,s as T,c as TILE_COLORS,l as TILE_TYPES,u as defaultTerrain,d as realOn}from"./world-D8SIcGyV.js";
